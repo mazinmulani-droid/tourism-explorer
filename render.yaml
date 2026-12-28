@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: tourism-explorer
+    runtime: static
+    buildCommand: npm --prefix demo ci && npm --prefix demo run build
+    staticPublishPath: demo/dist

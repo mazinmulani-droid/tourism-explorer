@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert";
 import { parseSearchData, detectCategoryFromQuery, calculateDistanceKm } from "../src/utils/queryParser.js";
 import { getCuratedPlaces } from "../src/backend/curatedPlaces.js";
+import { cityFromQuery } from "../src/services/citySearch.js";
+import { pagesToPlaces } from "../src/services/wikipediaPlaces.js";
 import hdConfig from "../hyperdart.config.js";
 
 test("Category detection from travel queries", () => {
@@ -91,4 +93,31 @@ test("hyperdart.config.js triggers match all benchmark queries", () => {
     const matched = regexes.some((rx) => rx.test(q));
     assert.ok(matched, "Query " + q + " must be matched by triggers");
   });
+});
+
+test("Unknown or non-Latin city names do not show another city's places", () => {
+  assert.deepStrictEqual(getCuratedPlaces("東京"), []);
+  assert.deepStrictEqual(getCuratedPlaces(""), []);
+  assert.ok(getCuratedPlaces("New York City").length > 0);
+});
+
+test("City name is taken from the question", () => {
+  assert.strictEqual(cityFromQuery("Museums in Delhi?"), "Delhi");
+  assert.strictEqual(cityFromQuery("best places to visit in New York"), "New York");
+  assert.strictEqual(cityFromQuery("Pune"), "Pune");
+});
+
+test("Wikipedia pages: keep real sights, best match first, category from the description", () => {
+  const page = (index, title, description) => ({
+    index, pageid: index, title, description, extract: `${title} text`,
+    coordinates: [{ lat: 1, lon: 2 }], thumbnail: { source: "x.jpg" }
+  });
+  const places = pagesToPlaces({
+    a: page(3, "Temple Bar", "Monument in London, England"),
+    b: page(1, "British Museum", "National museum in London"),
+    c: page(2, "Temple tube station", "London Underground station"),
+    d: { ...page(4, "No Photo Fort", "Fort in India"), thumbnail: undefined }
+  });
+  assert.deepStrictEqual(places.map((p) => [p.name, p.category]), [["British Museum", "museums"], ["Temple Bar", "historic"]]);
+  assert.strictEqual(places[0].rating, undefined);
 });

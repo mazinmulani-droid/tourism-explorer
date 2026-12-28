@@ -26,7 +26,7 @@ export function detectCategoryFromQuery(query = "") {
   if (/\b(parks?|gardens?|nature|lakes?|waterfalls?|beaches?|sanctuar(y|ies)|botanical)\b/i.test(q)) {
     return "nature";
   }
-  if (/\b(viewpoints?|view\s+points?|scenic|observation\s+deck|lookout|skyline)\b/i.test(q)) {
+  if (/\b(viewpoints?|view\s+points?|scenic|observation|towers?|lookout|skyline)\b/i.test(q)) {
     return "viewpoints";
   }
 

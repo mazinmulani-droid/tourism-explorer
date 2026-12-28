@@ -14,7 +14,7 @@ When planning a trip, people frequently ask broad search questions like *"things
 **Tourism Explorer** is designed as a standalone **hyperDart** micro-app that:
 1. **Understands Intent Instantly**: Extracts the destination city and categorizes specific queries (e.g. *museums*, *monuments*, *temples*, *parks*, *viewpoints*).
 2. **Filters Out Noise**: Strictly eliminates commercial restaurants, hotels, and retail shops so travelers only see genuine cultural, historical, and scenic attractions.
-3. **Answers at a Glance**: Delivers photo thumbnails, distances from the user/city center, ratings, and time commitments in a scannable format.
+3. **Answers at a Glance**: Delivers photo thumbnails, distances from the city center and visit times in a scannable format.
 4. **Empowers Deep Exploration**: Provides an interactive **Map Radar**, a curated **1-Day Itinerary**, and live **Sightseeing Weather** so travelers know if today is suitable for walking.
 
 ---
@@ -43,7 +43,7 @@ When planning a trip, people frequently ask broad search questions like *"things
   |  - /api/attractions                  |   +------------------------------+
   |  - Secure Geoapify Places API Client |
   |  - Strict Restaurant/Hotel Filter    |
-  |  - Curated Fail-Safe Fallbacks       |
+  |  - Built-in places if it is down     |
   +------------------+-------------------+
                      |
                      v
@@ -57,7 +57,8 @@ When planning a trip, people frequently ask broad search questions like *"things
 As mandated by the hackathon requirements, third-party API keys are strictly kept server-side:
 - **Client Frontend** only talks to the internal backend proxy: `/api/attractions`.
 - **Backend Service** injects the `GEOAPIFY_API_KEY` from environment variables (`.env` / Cloudflare Workers secrets).
-- **Fail-safe Curated Engine**: Even if the network drops or an API key is missing during judging/offline review, high-quality curated data for the 6 benchmark cities ensures zero downtime or broken states.
+- **Built-in places**: 6 cities come with the component, so they work without the backend or a key.
+- **Any other city**: places, photos and text come from Wikipedia, which needs no key.
 
 ---
 
@@ -70,9 +71,9 @@ As mandated by the hackathon requirements, third-party API keys are strictly kep
 
 ### 2. 🏛️ Smart Query & Category Parsing
 Understands natural language travel queries automatically:
-- *"museums in Delhi"* $ightarrow$ Filters exclusively to art, history, and science museums.
-- *"Landmarks in Rome"* $ightarrow$ Prioritizes historic monuments, amphitheatres, and fountains.
-- *"best places to visit in Kurukshetra"* $ightarrow$ Discovers sacred sarovars, cultural panoramas, and heritage shrines.
+- *"museums in Delhi"* → Filters exclusively to art, history, and science museums.
+- *"Landmarks in Rome"* → Prioritizes historic monuments, amphitheatres, and fountains.
+- *"best places to visit in Kurukshetra"* → Discovers sacred sarovars, cultural panoramas, and heritage shrines.
 
 ### 3. 🌤️ Live Sightseeing Weather Badge
 Pulls live meteorological data from **Open-Meteo**:
@@ -105,7 +106,7 @@ Pulls live meteorological data from **Open-Meteo**:
 
 - **Frontend**: React 19, Vite 6, Material UI (MUI v6), Emotion, React Router 7.
 - **Backend**: Express on Cloudflare Workers / Node.js, CORS.
-- **APIs**: Geoapify Places API (v2), Open-Meteo Weather API.
+- **APIs**: Wikipedia, Open-Meteo weather and city search, Geoapify Places (backend only).
 - **Platform Framework**: `@hyperdart/frontend` (withHD HOC), `@hyperdart/backend`, `@hyperdart/sandbox`.
 
 ---
@@ -129,9 +130,16 @@ cd src/backend
 npm install
 npx wrangler dev
 ```
-*Note: If the backend worker is not running, the component automatically and seamlessly utilizes its built-in curated database so you can preview all features without any setup.*
+*The backend is optional. Without it, the component uses its built-in places and Wikipedia.*
 
-### 3. Build & Validate
+### 3. Run the standalone demo page
+```bash
+cd demo
+npm install
+npm run dev
+```
+
+### 4. Build & Validate
 ```bash
 # Builds both frontend and backend
 npm run build
@@ -156,4 +164,4 @@ In accordance with hackathon submission guidelines:
 
 ## 📹 Demo Video & Links
 - **GitHub Repository**: [https://github.com/mazinmulani-droid/tourism-explorer](https://github.com/mazinmulani-droid/tourism-explorer)
-- **Demo Video (YouTube)**: [https://youtu.be/01234567890](https://youtu.be/01234567890) *(Replace with recorded link)*
+- **Photos and place text**: Wikipedia and Wikimedia Commons, under their own licences

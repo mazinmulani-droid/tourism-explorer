@@ -32,7 +32,6 @@ import {
   Park as ParkIcon,
   Visibility as ViewpointIcon,
   TempleHindu as TempleIcon,
-  Star as StarIcon,
   CalendarMonth as CalendarIcon,
   Map as MapIcon,
   ViewList as ListIcon,
@@ -47,7 +46,12 @@ import {
 
 import { CATEGORIES, parseSearchData, calculateDistanceKm } from "../utils/queryParser";
 import { fetchSightseeingWeather } from "../services/weatherService";
+import { fetchWikipediaPlaces } from "../services/wikipediaPlaces";
 import { getCuratedPlaces } from "../backend/curatedPlaces";
+
+const NO_PHOTO = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140"><rect width="320" height="140" fill="#94a3b8"/><text x="160" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#0f172a">No photo</text></svg>'
+)}`;
 
 export default function TourismExplorer(props) {
   // Sync theme with hyperDart props.theme or system preference
@@ -89,7 +93,6 @@ export default function TourismExplorer(props) {
   const [places, setPlaces] = useState([]);
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [dataSource, setDataSource] = useState("curated");
   const [activePlace, setActivePlace] = useState(null);
   const [hoveredPlaceId, setHoveredPlaceId] = useState(null);
 
@@ -120,7 +123,7 @@ export default function TourismExplorer(props) {
       let fetchedPlaces = [];
       let source = "curated";
 
-      try {
+      if (apiUrl) try {
         const queryParams = new URLSearchParams({
           lat: searchInfo.lat != null ? searchInfo.lat : "",
           lon: searchInfo.lon != null ? searchInfo.lon : "",
@@ -148,6 +151,12 @@ export default function TourismExplorer(props) {
         source = "curated";
       }
 
+      // Any other city: real places from Wikipedia
+      if (getCuratedPlaces(searchInfo.city).length === 0 && fetchedPlaces.length === 0) {
+        fetchedPlaces = await fetchWikipediaPlaces(searchInfo.lat, searchInfo.lon, selectedCategory);
+        source = "wikipedia";
+      }
+
       // Compute distances from user location or city center
       const enriched = fetchedPlaces.map((p) => {
         const dist =
@@ -161,7 +170,6 @@ export default function TourismExplorer(props) {
 
       if (isMounted) {
         setPlaces(enriched);
-        setDataSource(source);
         setLoading(false);
 
         if (props.messageHandlers?.componentLoaded) {
@@ -212,6 +220,7 @@ export default function TourismExplorer(props) {
       <Box
         sx={{
           width: "100%",
+          boxSizing: "border-box",
           maxWidth: isSidebar ? 420 : 960,
           margin: "0 auto",
           p: { xs: 1.5, sm: 2.5 },
@@ -440,7 +449,7 @@ export default function TourismExplorer(props) {
                           <CardMedia
                             component="img"
                             height={isSidebar ? 120 : 140}
-                            image={place.image || "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&auto=format&fit=crop&q=80"}
+                            image={place.image || NO_PHOTO}
                             alt={place.name}
                             sx={{ objectFit: "cover" }}
                           />
@@ -463,32 +472,6 @@ export default function TourismExplorer(props) {
                             #{idx + 1}
                           </Box>
 
-                          {/* Rating pill */}
-                          {place.rating && (
-                            <Box
-                              sx={{
-                                position: "absolute",
-                                top: 8,
-                                right: 8,
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 0.3,
-                                bgcolor: "rgba(15, 23, 42, 0.85)",
-                                color: "#fbbf24",
-                                fontSize: "0.72rem",
-                                fontWeight: 700,
-                                px: 0.8,
-                                py: 0.2,
-                                borderRadius: 1.5,
-                                backdropFilter: "blur(4px)"
-                              }}
-                            >
-                              <StarIcon sx={{ fontSize: "0.85rem" }} />
-                              <Typography variant="caption" sx={{ color: "#fff", fontWeight: 700 }}>
-                                {place.rating}
-                              </Typography>
-                            </Box>
-                          )}
                         </Box>
 
                         {/* Content */}
@@ -547,7 +530,7 @@ export default function TourismExplorer(props) {
                         {/* Footer Actions */}
                         <CardActions sx={{ px: 1.5, py: 1, pt: 0, justifyContent: "space-between" }}>
                           <Typography variant="caption" sx={{ color: isDark ? "#64748b" : "#94a3b8", fontSize: "0.68rem" }}>
-                            ⏱️ {place.recommendedDuration || "1.5-2 hrs"}
+                            {place.recommendedDuration ? `⏱️ ${place.recommendedDuration}` : "From Wikipedia"}
                           </Typography>
                           <Button
                             size="small"
@@ -629,7 +612,7 @@ export default function TourismExplorer(props) {
                         >
                           <Box
                             component="img"
-                            src={place.image}
+                            src={place.image || NO_PHOTO}
                             alt={place.name}
                             sx={{ width: 48, height: 48, borderRadius: 1.5, objectFit: "cover" }}
                           />
@@ -638,7 +621,7 @@ export default function TourismExplorer(props) {
                               {place.name}
                             </Typography>
                             <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b" }}>
-                              {place.categoryLabel} • {place.recommendedDuration || "1.5 hrs"}
+                              {[place.categoryLabel, place.recommendedDuration].filter(Boolean).join(" • ")}
                             </Typography>
                           </Box>
                           <WalkIcon sx={{ fontSize: "1rem", color: isDark ? "#64748b" : "#94a3b8" }} />
@@ -918,7 +901,7 @@ export default function TourismExplorer(props) {
             <Box sx={{ position: "relative" }}>
               <Box
                 component="img"
-                src={activePlace.image || "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&auto=format&fit=crop&q=80"}
+                src={activePlace.image || NO_PHOTO}
                 alt={activePlace.name}
                 sx={{ width: "100%", height: 180, objectFit: "cover" }}
               />
@@ -950,14 +933,6 @@ export default function TourismExplorer(props) {
                     fontSize: "0.7rem"
                   }}
                 />
-                {activePlace.rating && (
-                  <Stack direction="row" alignItems="center" spacing={0.3}>
-                    <StarIcon sx={{ fontSize: "1rem", color: "#fbbf24" }} />
-                    <Typography variant="caption" fontWeight={700}>
-                      {activePlace.rating}
-                    </Typography>
-                  </Stack>
-                )}
               </Stack>
               <Typography variant="h6" fontWeight={700} sx={{ lineHeight: 1.25 }}>
                 {activePlace.name}
@@ -984,7 +959,7 @@ export default function TourismExplorer(props) {
                     Suggested Duration
                   </Typography>
                   <Typography variant="caption" fontWeight={700}>
-                    {activePlace.recommendedDuration || "1.5 – 2 hours"}
+                    {activePlace.recommendedDuration || "Not known"}
                   </Typography>
                 </Box>
                 <Divider orientation="vertical" flexItem />
