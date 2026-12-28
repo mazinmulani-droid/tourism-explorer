@@ -1,12 +1,12 @@
 :root {
   color-scheme: light dark;
-  --page: light-dark(#eef2f0, #0e1412);
-  --ink: light-dark(#14201b, #e6eeea);
-  --soft: light-dark(#51615a, #9db0a7);
-  --line: light-dark(#c9d4cf, #2b3833);
-  --field: light-dark(#ffffff, #18211d);
-  --brand: light-dark(#0f6b4f, #4fc39a);
-  --on-brand: light-dark(#ffffff, #0b1511);
+  --page: light-dark(#f7f7f7, #121212);
+  --ink: light-dark(#222222, #f7f7f7);
+  --soft: light-dark(#6a6a6a, #a8a8a8);
+  --line: light-dark(#dddddd, #383838);
+  --field: light-dark(#ffffff, #222222);
+  --brand: light-dark(#e00b41, #ff7a90);
+  --on-brand: light-dark(#ffffff, #222222);
 }
 
 body {
@@ -27,7 +27,7 @@ h1 {
   margin: 0;
   font-size: clamp(1.9rem, 5vw, 2.8rem);
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 header p {
@@ -43,12 +43,12 @@ form {
 input {
   flex: 1;
   min-width: 0;
-  padding: 13px 16px;
+  padding: 13px 22px;
   font: inherit;
   color: var(--ink);
   background: var(--field);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 999px;
 }
 
 form button {
@@ -58,7 +58,7 @@ form button {
   color: var(--on-brand);
   background: var(--brand);
   border: 0;
-  border-radius: 10px;
+  border-radius: 999px;
   cursor: pointer;
 }
 

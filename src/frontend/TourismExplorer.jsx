@@ -50,7 +50,7 @@ import { fetchWikipediaPlaces } from "../services/wikipediaPlaces";
 import { getCuratedPlaces } from "../backend/curatedPlaces";
 
 const NO_PHOTO = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140"><rect width="320" height="140" fill="#94a3b8"/><text x="160" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#0f172a">No photo</text></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140"><rect width="320" height="140" fill="#a8a8a8"/><text x="160" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#222222">No photo</text></svg>'
 )}`;
 
 export default function TourismExplorer(props) {
@@ -224,8 +224,8 @@ export default function TourismExplorer(props) {
           maxWidth: isSidebar ? 420 : 960,
           margin: "0 auto",
           p: { xs: 1.5, sm: 2.5 },
-          bgcolor: isDark ? "#121418" : "#fcfdfe",
-          color: isDark ? "#f0f3f6" : "#1a1d20",
+          bgcolor: isDark ? "#181818" : "#ffffff",
+          color: isDark ? "#f7f7f7" : "#222222",
           borderRadius: 3,
           boxShadow: isDark
             ? "0 4px 20px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.08)"
@@ -240,7 +240,7 @@ export default function TourismExplorer(props) {
               <Stack direction="row" alignItems="center" spacing={1}>
                 <Box
                   sx={{
-                    bgcolor: isDark ? "#2563eb" : "#3b82f6",
+                    bgcolor: isDark ? "#e00b41" : "#e00b41",
                     color: "#fff",
                     p: 0.6,
                     borderRadius: 2,
@@ -255,7 +255,7 @@ export default function TourismExplorer(props) {
                 </Typography>
               </Stack>
               {searchInfo.country && (
-                <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b", ml: 4, display: "block" }}>
+                <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a", ml: 4, display: "block" }}>
                   {searchInfo.state ? `${searchInfo.state}, ` : ""}
                   {searchInfo.country}
                 </Typography>
@@ -274,8 +274,8 @@ export default function TourismExplorer(props) {
                     px: 1.2,
                     py: 0.6,
                     borderRadius: 2,
-                    bgcolor: isDark ? "rgba(30, 41, 59, 0.7)" : "#f1f5f9",
-                    border: `1px solid ${isDark ? "#334155" : "#e2e8f0"}`,
+                    bgcolor: isDark ? "rgba(44, 44, 44, 0.7)" : "#f2f2f2",
+                    border: `1px solid ${isDark ? "#383838" : "#ebebeb"}`,
                     cursor: "help"
                   }}
                 >
@@ -284,7 +284,7 @@ export default function TourismExplorer(props) {
                     <Typography variant="caption" fontWeight={700} display="block" lineHeight={1.1}>
                       {weather.temp}°C
                     </Typography>
-                    <Typography variant="caption" sx={{ fontSize: "0.68rem", color: isDark ? "#94a3b8" : "#64748b" }}>
+                    <Typography variant="caption" sx={{ fontSize: "0.68rem", color: isDark ? "#a8a8a8" : "#6a6a6a" }}>
                       {weather.condition}
                     </Typography>
                   </Box>
@@ -320,15 +320,15 @@ export default function TourismExplorer(props) {
                   fontSize: "0.78rem",
                   bgcolor: isSelected
                     ? isDark
-                      ? "#3b82f6"
-                      : "#2563eb"
+                      ? "#ffffff"
+                      : "#222222"
                     : isDark
-                    ? "#1e293b"
-                    : "#f1f5f9",
-                  color: isSelected ? "#fff" : isDark ? "#cbd5e1" : "#475569",
-                  border: `1px solid ${isSelected ? "transparent" : isDark ? "#334155" : "#e2e8f0"}`,
+                    ? "#2c2c2c"
+                    : "#f2f2f2",
+                  color: isSelected ? (isDark ? "#222222" : "#ffffff") : isDark ? "#dddddd" : "#222222",
+                  border: `1px solid ${isSelected ? "transparent" : isDark ? "#383838" : "#ebebeb"}`,
                   "&:hover": {
-                    bgcolor: isSelected ? (isDark ? "#2563eb" : "#1d4ed8") : isDark ? "#334155" : "#e2e8f0"
+                    bgcolor: isSelected ? (isDark ? "#ffffff" : "#222222") : isDark ? "#383838" : "#ebebeb"
                   }
                 }}
               />
@@ -344,11 +344,11 @@ export default function TourismExplorer(props) {
           sx={{
             mb: 2,
             minHeight: 36,
-            bgcolor: isDark ? "#1a2230" : "#f1f5f9",
+            bgcolor: isDark ? "#222222" : "#f2f2f2",
             borderRadius: 2,
             p: 0.3,
             "& .MuiTabs-indicator": {
-              bgcolor: isDark ? "#3b82f6" : "#2563eb",
+              bgcolor: isDark ? "#ffffff" : "#222222",
               height: "100%",
               borderRadius: 1.8,
               zIndex: 1
@@ -360,8 +360,8 @@ export default function TourismExplorer(props) {
               fontWeight: 600,
               textTransform: "none",
               zIndex: 2,
-              color: isDark ? "#94a3b8" : "#64748b",
-              "&.Mui-selected": { color: "#fff" }
+              color: isDark ? "#a8a8a8" : "#6a6a6a",
+              "&.Mui-selected": { color: isDark ? "#222222" : "#ffffff" }
             }
           }}
         >
@@ -374,7 +374,7 @@ export default function TourismExplorer(props) {
         {loading ? (
           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", py: 6 }}>
             <CircularProgress size={32} thickness={4} />
-            <Typography variant="caption" sx={{ mt: 1.5, color: isDark ? "#94a3b8" : "#64748b" }}>
+            <Typography variant="caption" sx={{ mt: 1.5, color: isDark ? "#a8a8a8" : "#6a6a6a" }}>
               Finding best places in {searchInfo.city}...
             </Typography>
           </Box>
@@ -385,16 +385,16 @@ export default function TourismExplorer(props) {
               textAlign: "center",
               py: 5,
               px: 2,
-              bgcolor: isDark ? "#1a2230" : "#f8fafc",
+              bgcolor: isDark ? "#222222" : "#f7f7f7",
               borderRadius: 2.5,
-              border: `1px dashed ${isDark ? "#334155" : "#cbd5e1"}`
+              border: `1px dashed ${isDark ? "#383838" : "#dddddd"}`
             }}
           >
-            <SearchOffIcon sx={{ fontSize: 40, color: isDark ? "#64748b" : "#94a3b8", mb: 1 }} />
+            <SearchOffIcon sx={{ fontSize: 40, color: isDark ? "#a8a8a8" : "#6a6a6a", mb: 1 }} />
             <Typography variant="subtitle2" fontWeight={600}>
               No matching attractions found
             </Typography>
-            <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b", display: "block", mb: 2 }}>
+            <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a", display: "block", mb: 2 }}>
               Try selecting a broader category like &quot;All Sights&quot;.
             </Typography>
             <Button
@@ -423,15 +423,15 @@ export default function TourismExplorer(props) {
                           display: "flex",
                           flexDirection: "column",
                           height: "100%",
-                          bgcolor: isDark ? "#18202c" : "#ffffff",
+                          bgcolor: isDark ? "#222222" : "#ffffff",
                           border: `1px solid ${
                             hoveredPlaceId === place.id
                               ? isDark
-                                ? "#3b82f6"
-                                : "#2563eb"
+                                ? "#e00b41"
+                                : "#e00b41"
                               : isDark
-                              ? "#2a3749"
-                              : "#e2e8f0"
+                              ? "#383838"
+                              : "#ebebeb"
                           }`,
                           borderRadius: 2.5,
                           transition: "all 0.18s ease-in-out",
@@ -459,7 +459,7 @@ export default function TourismExplorer(props) {
                               position: "absolute",
                               top: 8,
                               left: 8,
-                              bgcolor: "rgba(15, 23, 42, 0.85)",
+                              bgcolor: "rgba(34, 34, 34, 0.85)",
                               color: "#fff",
                               fontSize: "0.7rem",
                               fontWeight: 700,
@@ -485,12 +485,12 @@ export default function TourismExplorer(props) {
                                 height: 20,
                                 fontSize: "0.68rem",
                                 fontWeight: 600,
-                                bgcolor: isDark ? "#1e293b" : "#f1f5f9",
-                                color: isDark ? "#93c5fd" : "#1d4ed8"
+                                bgcolor: isDark ? "#2c2c2c" : "#f2f2f2",
+                                color: isDark ? "#ff7a90" : "#e00b41"
                               }}
                             />
                             {place.distanceText && (
-                              <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b", fontSize: "0.68rem" }}>
+                              <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a", fontSize: "0.68rem" }}>
                                 • {place.distanceText}
                               </Typography>
                             )}
@@ -502,7 +502,7 @@ export default function TourismExplorer(props) {
                             sx={{
                               lineHeight: 1.25,
                               mb: 0.6,
-                              color: isDark ? "#f1f5f9" : "#0f172a",
+                              color: isDark ? "#f2f2f2" : "#222222",
                               display: "-webkit-box",
                               WebkitLineClamp: 1,
                               WebkitBoxOrient: "vertical",
@@ -515,7 +515,7 @@ export default function TourismExplorer(props) {
                           <Typography
                             variant="caption"
                             sx={{
-                              color: isDark ? "#94a3b8" : "#64748b",
+                              color: isDark ? "#a8a8a8" : "#6a6a6a",
                               lineHeight: 1.35,
                               display: "-webkit-box",
                               WebkitLineClamp: 2,
@@ -529,7 +529,7 @@ export default function TourismExplorer(props) {
 
                         {/* Footer Actions */}
                         <CardActions sx={{ px: 1.5, py: 1, pt: 0, justifyContent: "space-between" }}>
-                          <Typography variant="caption" sx={{ color: isDark ? "#64748b" : "#94a3b8", fontSize: "0.68rem" }}>
+                          <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a", fontSize: "0.68rem" }}>
                             {place.recommendedDuration ? `⏱️ ${place.recommendedDuration}` : "From Wikipedia"}
                           </Typography>
                           <Button
@@ -545,7 +545,7 @@ export default function TourismExplorer(props) {
                               fontSize: "0.72rem",
                               py: 0.2,
                               px: 1,
-                              color: isDark ? "#60a5fa" : "#2563eb"
+                              color: isDark ? "#ff7a90" : "#e00b41"
                             }}
                           >
                             Directions
@@ -568,9 +568,9 @@ export default function TourismExplorer(props) {
                     py: 0.5,
                     px: 1.5,
                     fontSize: "0.75rem",
-                    bgcolor: isDark ? "#1e293b" : "#eff6ff",
-                    color: isDark ? "#cbd5e1" : "#1e40af",
-                    "& .MuiAlert-icon": { color: isDark ? "#60a5fa" : "#3b82f6" }
+                    bgcolor: isDark ? "#2c2c2c" : "#f7f7f7",
+                    color: isDark ? "#dddddd" : "#222222",
+                    "& .MuiAlert-icon": { color: isDark ? "#ff7a90" : "#e00b41" }
                   }}
                 >
                   Suggested sequential tour of top sights optimized for {searchInfo.city}.
@@ -583,11 +583,11 @@ export default function TourismExplorer(props) {
                     sx={{
                       p: 1.5,
                       borderRadius: 2.5,
-                      bgcolor: isDark ? "#18202c" : "#ffffff",
-                      border: `1px solid ${isDark ? "#2a3749" : "#e2e8f0"}`
+                      bgcolor: isDark ? "#222222" : "#ffffff",
+                      border: `1px solid ${isDark ? "#383838" : "#ebebeb"}`
                     }}
                   >
-                    <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1, color: isDark ? "#60a5fa" : "#2563eb" }}>
+                    <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1, color: isDark ? "#ff7a90" : "#e00b41" }}>
                       {slot.icon} {slot.slot}
                     </Typography>
 
@@ -602,11 +602,11 @@ export default function TourismExplorer(props) {
                             gap: 1.2,
                             p: 1,
                             borderRadius: 2,
-                            bgcolor: isDark ? "#121820" : "#f8fafc",
+                            bgcolor: isDark ? "#181818" : "#f7f7f7",
                             cursor: "pointer",
                             transition: "all 0.15s ease",
                             "&:hover": {
-                              bgcolor: isDark ? "#1e293b" : "#f1f5f9"
+                              bgcolor: isDark ? "#2c2c2c" : "#f2f2f2"
                             }
                           }}
                         >
@@ -617,14 +617,14 @@ export default function TourismExplorer(props) {
                             sx={{ width: 48, height: 48, borderRadius: 1.5, objectFit: "cover" }}
                           />
                           <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                            <Typography variant="body2" fontWeight={600} noWrap sx={{ color: isDark ? "#f1f5f9" : "#0f172a" }}>
+                            <Typography variant="body2" fontWeight={600} noWrap sx={{ color: isDark ? "#f2f2f2" : "#222222" }}>
                               {place.name}
                             </Typography>
-                            <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b" }}>
+                            <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a" }}>
                               {[place.categoryLabel, place.recommendedDuration].filter(Boolean).join(" • ")}
                             </Typography>
                           </Box>
-                          <WalkIcon sx={{ fontSize: "1rem", color: isDark ? "#64748b" : "#94a3b8" }} />
+                          <WalkIcon sx={{ fontSize: "1rem", color: isDark ? "#a8a8a8" : "#6a6a6a" }} />
                         </Box>
                       ))}
                     </Stack>
@@ -640,8 +640,8 @@ export default function TourismExplorer(props) {
                 sx={{
                   p: 2,
                   borderRadius: 2.5,
-                  bgcolor: isDark ? "#18202c" : "#ffffff",
-                  border: `1px solid ${isDark ? "#2a3749" : "#e2e8f0"}`
+                  bgcolor: isDark ? "#222222" : "#ffffff",
+                  border: `1px solid ${isDark ? "#383838" : "#ebebeb"}`
                 }}
               >
                 <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
@@ -649,7 +649,7 @@ export default function TourismExplorer(props) {
                     <Typography variant="subtitle2" fontWeight={700}>
                       {mapSubMode === "street" ? "Live Interactive Street Map" : "Sightseeing Radar Pinboard"}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b", display: "block" }}>
+                    <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a", display: "block" }}>
                       {mapSubMode === "street"
                         ? "Real street-level cartography centered at destination"
                         : "Click any numbered pin to preview and explore directions"}
@@ -667,9 +667,9 @@ export default function TourismExplorer(props) {
                       sx={{
                         fontSize: "0.7rem",
                         height: 24,
-                        bgcolor: mapSubMode === "street" ? (isDark ? "#3b82f6" : "#2563eb") : "transparent",
-                        color: mapSubMode === "street" ? "#fff" : isDark ? "#94a3b8" : "#64748b",
-                        border: `1px solid ${mapSubMode === "street" ? "transparent" : isDark ? "#334155" : "#cbd5e1"}`
+                        bgcolor: mapSubMode === "street" ? (isDark ? "#e00b41" : "#e00b41") : "transparent",
+                        color: mapSubMode === "street" ? "#fff" : isDark ? "#a8a8a8" : "#6a6a6a",
+                        border: `1px solid ${mapSubMode === "street" ? "transparent" : isDark ? "#383838" : "#dddddd"}`
                       }}
                     />
                     <Chip
@@ -681,9 +681,9 @@ export default function TourismExplorer(props) {
                       sx={{
                         fontSize: "0.7rem",
                         height: 24,
-                        bgcolor: mapSubMode === "radar" ? (isDark ? "#3b82f6" : "#2563eb") : "transparent",
-                        color: mapSubMode === "radar" ? "#fff" : isDark ? "#94a3b8" : "#64748b",
-                        border: `1px solid ${mapSubMode === "radar" ? "transparent" : isDark ? "#334155" : "#cbd5e1"}`
+                        bgcolor: mapSubMode === "radar" ? (isDark ? "#e00b41" : "#e00b41") : "transparent",
+                        color: mapSubMode === "radar" ? "#fff" : isDark ? "#a8a8a8" : "#6a6a6a",
+                        border: `1px solid ${mapSubMode === "radar" ? "transparent" : isDark ? "#383838" : "#dddddd"}`
                       }}
                     />
                   </Stack>
@@ -698,7 +698,7 @@ export default function TourismExplorer(props) {
                       height: isSidebar ? 220 : 280,
                       borderRadius: 2,
                       overflow: "hidden",
-                      border: `1px solid ${isDark ? "#1e293b" : "#cbd5e1"}`
+                      border: `1px solid ${isDark ? "#2c2c2c" : "#dddddd"}`
                     }}
                   >
                     {searchInfo.lat != null && searchInfo.lon != null ? (
@@ -726,10 +726,10 @@ export default function TourismExplorer(props) {
                       position: "relative",
                       width: "100%",
                       height: isSidebar ? 220 : 280,
-                      bgcolor: isDark ? "#0f172a" : "#e2e8f0",
+                      bgcolor: isDark ? "#181818" : "#ebebeb",
                       borderRadius: 2,
                       overflow: "hidden",
-                      border: `1px solid ${isDark ? "#1e293b" : "#cbd5e1"}`,
+                      border: `1px solid ${isDark ? "#2c2c2c" : "#dddddd"}`,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center"
@@ -779,7 +779,7 @@ export default function TourismExplorer(props) {
                           fontSize: "0.62rem",
                           fontWeight: 700,
                           color: isDark ? "#f87171" : "#dc2626",
-                          bgcolor: isDark ? "rgba(15,23,42,0.8)" : "rgba(255,255,255,0.8)",
+                          bgcolor: isDark ? "rgba(24,24,24,0.8)" : "rgba(255,255,255,0.8)",
                           px: 0.5,
                           borderRadius: 1,
                           mt: 0.2
@@ -807,7 +807,7 @@ export default function TourismExplorer(props) {
                               transform: "translate(-50%, -50%)",
                               zIndex: 3,
                               cursor: "pointer",
-                              bgcolor: isDark ? "#3b82f6" : "#2563eb",
+                              bgcolor: isDark ? "#e00b41" : "#e00b41",
                               color: "#fff",
                               width: 26,
                               height: 26,
@@ -848,7 +848,7 @@ export default function TourismExplorer(props) {
                           p: 0.6,
                           borderRadius: 1.5,
                           cursor: "pointer",
-                          "&:hover": { bgcolor: isDark ? "#1e293b" : "#f1f5f9" }
+                          "&:hover": { bgcolor: isDark ? "#2c2c2c" : "#f2f2f2" }
                         }}
                       >
                         <Box
@@ -856,7 +856,7 @@ export default function TourismExplorer(props) {
                             width: 20,
                             height: 20,
                             borderRadius: "50%",
-                            bgcolor: isDark ? "#3b82f6" : "#2563eb",
+                            bgcolor: isDark ? "#e00b41" : "#e00b41",
                             color: "#fff",
                             fontSize: "0.68rem",
                             fontWeight: 700,
@@ -870,7 +870,7 @@ export default function TourismExplorer(props) {
                         <Typography variant="caption" fontWeight={600} noWrap sx={{ flexGrow: 1 }}>
                           {place.name}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b", fontSize: "0.68rem" }}>
+                        <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a", fontSize: "0.68rem" }}>
                           {place.distanceText}
                         </Typography>
                       </Stack>
@@ -891,8 +891,8 @@ export default function TourismExplorer(props) {
             fullWidth
             PaperProps={{
               sx: {
-                bgcolor: isDark ? "#18202c" : "#ffffff",
-                color: isDark ? "#f1f5f9" : "#0f172a",
+                bgcolor: isDark ? "#222222" : "#ffffff",
+                color: isDark ? "#f2f2f2" : "#222222",
                 borderRadius: 3,
                 overflow: "hidden"
               }
@@ -927,8 +927,8 @@ export default function TourismExplorer(props) {
                   label={activePlace.categoryLabel}
                   size="small"
                   sx={{
-                    bgcolor: isDark ? "#1e293b" : "#eff6ff",
-                    color: isDark ? "#60a5fa" : "#2563eb",
+                    bgcolor: isDark ? "#2c2c2c" : "#f7f7f7",
+                    color: isDark ? "#ff7a90" : "#e00b41",
                     fontWeight: 600,
                     fontSize: "0.7rem"
                   }}
@@ -942,8 +942,8 @@ export default function TourismExplorer(props) {
             <DialogContent sx={{ py: 1 }}>
               {activePlace.address && (
                 <Stack direction="row" alignItems="flex-start" spacing={0.8} sx={{ mb: 1.5 }}>
-                  <PlaceIcon sx={{ fontSize: "1.1rem", color: isDark ? "#64748b" : "#94a3b8", mt: 0.2 }} />
-                  <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b" }}>
+                  <PlaceIcon sx={{ fontSize: "1.1rem", color: isDark ? "#a8a8a8" : "#6a6a6a", mt: 0.2 }} />
+                  <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a" }}>
                     {activePlace.address}
                   </Typography>
                 </Stack>
@@ -953,9 +953,9 @@ export default function TourismExplorer(props) {
                 {activePlace.description}
               </Typography>
 
-              <Stack direction="row" spacing={2} sx={{ p: 1.2, bgcolor: isDark ? "#121820" : "#f8fafc", borderRadius: 2 }}>
+              <Stack direction="row" spacing={2} sx={{ p: 1.2, bgcolor: isDark ? "#181818" : "#f7f7f7", borderRadius: 2 }}>
                 <Box>
-                  <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b", display: "block" }}>
+                  <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a", display: "block" }}>
                     Suggested Duration
                   </Typography>
                   <Typography variant="caption" fontWeight={700}>
@@ -964,7 +964,7 @@ export default function TourismExplorer(props) {
                 </Box>
                 <Divider orientation="vertical" flexItem />
                 <Box>
-                  <Typography variant="caption" sx={{ color: isDark ? "#94a3b8" : "#64748b", display: "block" }}>
+                  <Typography variant="caption" sx={{ color: isDark ? "#a8a8a8" : "#6a6a6a", display: "block" }}>
                     Best Time
                   </Typography>
                   <Typography variant="caption" fontWeight={700} sx={{ textTransform: "capitalize" }}>
@@ -984,7 +984,7 @@ export default function TourismExplorer(props) {
                   window.open(gmaps, "_blank");
                 }}
                 sx={{
-                  bgcolor: isDark ? "#2563eb" : "#3b82f6",
+                  bgcolor: isDark ? "#e00b41" : "#e00b41",
                   textTransform: "none",
                   fontWeight: 600,
                   borderRadius: 2
