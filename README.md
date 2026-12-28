@@ -163,5 +163,6 @@ In accordance with hackathon submission guidelines:
 ---
 
 ## 📹 Demo Video & Links
+- **Live demo**: [tourism-explorer.onrender.com](https://tourism-explorer.onrender.com)
 - **GitHub Repository**: [https://github.com/mazinmulani-droid/tourism-explorer](https://github.com/mazinmulani-droid/tourism-explorer)
 - **Photos and place text**: Wikipedia and Wikimedia Commons, under their own licences
